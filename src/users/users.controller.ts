@@ -29,7 +29,7 @@ import { UsersService } from './users.service.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { AuthUser } from '../auth/interfaces/auth-user.interface.js';
+import type { AuthUser } from '../auth/interfaces/auth-user.interface.js';
 import { AVATAR_MAX_BYTES } from './constants/user.constants.js';
 
 @ApiTags('Users')
@@ -69,7 +69,7 @@ export class UsersController {
       new ParseFilePipe({
         validators: [
           new MaxFileSizeValidator({ maxSize: AVATAR_MAX_BYTES }),
-          new FileTypeValidator({ fileType: /(jpeg|jpg|png|webp|gif)$/i }),
+          new FileTypeValidator({ fileType: /^image\/(jpeg|png|webp|gif)$/i }),
         ],
         fileIsRequired: false,
       }),
